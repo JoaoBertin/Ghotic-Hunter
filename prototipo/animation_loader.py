@@ -1,13 +1,19 @@
 import pygame as pg
 
-def carregar_animacao(personagem, pasta, quantidade, proporcao):
+def carregar_animacao(personagem, variacao, pasta, quantidade, proporcao):
     direita = []
     esquerda = []
 
     for i in range(quantidade):
-        img = pg.image.load(
-            f"images/{personagem}/{pasta}/{pasta}_{i}.png"
-        ).convert_alpha()
+        try:
+            img = pg.image.load(
+                f"images/{personagem}/{pasta}/{pasta}_{i}.png"
+            ).convert_alpha()
+
+        except:
+            img = pg.image.load(
+                f"images/{personagem}/{variacao}/{pasta}/{pasta}_{i}.png"
+            ).convert_alpha()
 
         img = pg.transform.scale(img, (proporcao, proporcao))
 

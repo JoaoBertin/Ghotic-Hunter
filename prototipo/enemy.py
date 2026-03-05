@@ -2,20 +2,21 @@ import pygame as pg
 from animation_loader import carregar_animacao
 from settings import ALTURA
 
-class Minotauro:
+class Enemy:
 
-    def __init__(self):
-
-        proporcao = 172
-
+    def __init__(self, inimigo, variacao, sprites, proporcao, posicao_x, vida, velocidade):
+        
+        
         # Animações
-        self.attack_r, self.attack_l = carregar_animacao("Minotauro", "Attack", 5, proporcao)
-        self.dead_r, self.dead_l = carregar_animacao("Minotauro", "Dead", 5, proporcao)
-        self.idle_r, self.idle_l = carregar_animacao("Minotauro", "Idle", 10, proporcao)
-        self.walk_r, self.walk_l = carregar_animacao("Minotauro", "Walk", 12, proporcao)
+        self.attack_r, self.attack_l = carregar_animacao(inimigo, variacao, "Attack", sprites[0], proporcao)
+        self.dead_r, self.dead_l = carregar_animacao(inimigo, variacao, "Dead", sprites[1], proporcao)
+        self.idle_r, self.idle_l = carregar_animacao(inimigo, variacao, "Idle", sprites[2], proporcao)
+        # If criado para a Medusa que não deverá te animação de andar, fazendo ela pular essa etapa
+        if sprites[3] > 0:
+            self.walk_r, self.walk_l = carregar_animacao(inimigo, variacao, "Walk", sprites[3], proporcao)
 
         self.rect = self.idle_r[0].get_rect()
-        self.rect.x = 350
+        self.rect.x = posicao_x
         self.rect.bottom = ALTURA
 
         self.estado = "idle"
@@ -24,20 +25,20 @@ class Minotauro:
         self.frame_index = 0
         self.frame_timer = 0
 
-        self.vida = 100
+        self.vida = vida
         self.morto = False
         self.death_finished = False
 
         # IA
         self.detect_range = 250
         self.attack_range = 60
-        self.speed = 1
+        self.speed = velocidade
 
-        # Sistema de ataque PROFISSIONAL
+        # Sistema de ataque
         self.attack_cooldown = 1500
         self.last_attack_time = 0
 
-        self.attack_duration = 600
+        self.attack_duration = 800
         self.attack_start_time = 0
         self.is_attacking = False
 

@@ -9,14 +9,14 @@ class Player:
         proporcao = 128
 
         # Animações
-        self.attack1_r, self.attack1_l = carregar_animacao("Samurai", "Attack_1", 6, proporcao)
-        self.attack2_r, self.attack2_l = carregar_animacao("Samurai", "Attack_2", 4, proporcao)
-        self.attack3_r, self.attack3_l = carregar_animacao("Samurai", "Attack_3", 3, proporcao)
+        self.attack1_r, self.attack1_l = carregar_animacao("Samurai", 0, "Attack_1", 6, proporcao)
+        self.attack2_r, self.attack2_l = carregar_animacao("Samurai", 0, "Attack_2", 4, proporcao)
+        self.attack3_r, self.attack3_l = carregar_animacao("Samurai", 0, "Attack_3", 3, proporcao)
 
-        self.idle_r, self.idle_l = carregar_animacao("Samurai", "Idle", 6, proporcao)
-        self.walk_r, self.walk_l = carregar_animacao("Samurai", "Walk", 8, proporcao)
-        self.run_r, self.run_l = carregar_animacao("Samurai", "Run", 8, proporcao)
-        self.jump_r, self.jump_l = carregar_animacao("Samurai", "Jump", 12, proporcao)
+        self.idle_r, self.idle_l = carregar_animacao("Samurai", 0, "Idle", 6, proporcao)
+        self.walk_r, self.walk_l = carregar_animacao("Samurai", 0, "Walk", 8, proporcao)
+        self.run_r, self.run_l = carregar_animacao("Samurai", 0, "Run", 8, proporcao)
+        self.jump_r, self.jump_l = carregar_animacao("Samurai", 0, "Jump", 12, proporcao)
 
         self.rect = self.idle_r[0].get_rect()
         self.rect.x = 30

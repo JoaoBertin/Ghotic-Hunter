@@ -7,12 +7,12 @@ def carregar_animacao(personagem, variacao, pasta, quantidade, proporcao):
     for i in range(quantidade):
         try:
             img = pg.image.load(
-                f"images/{personagem}/{pasta}/{pasta}_{i}.png"
+                f"prototipo/images/{personagem}/{pasta}/{pasta}_{i}.png"
             ).convert_alpha()
 
         except:
             img = pg.image.load(
-                f"images/{personagem}/{variacao}/{pasta}/{pasta}_{i}.png"
+                f"prototipo/images/{personagem}/{variacao}/{pasta}/{pasta}_{i}.png"
             ).convert_alpha()
 
         img = pg.transform.scale(img, (proporcao, proporcao))

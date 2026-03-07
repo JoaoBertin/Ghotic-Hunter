@@ -1,9 +1,0 @@
-# Configurações gerais
-
-WIDTH = 900
-HEIGHT = 500
-FPS = 60
-
-GRAVITY = 1200
-PLAYER_SPEED = 300
-JUMP_FORCE = -500
